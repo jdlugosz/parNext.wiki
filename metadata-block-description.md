@@ -1,7 +1,7 @@
 A metadata block contains the following structure:
 
-- block descriptor : uintV
-- hash check descriptor : uintV
+- [[block descriptor]] : uintV
+- [[hash check descriptor]] : uintV
 - records — length understood after reading previous two fields.
 - hash — size specified through the hash check descriptor
 
@@ -48,7 +48,9 @@ Example 4:  If you want a block size of 512, that's 16*32, and since 32 is a pow
 
 Example 5:  If you want a block size of 2324, which is used in CD-ROMs, that *can* be represented in a straightforward way: n=2323, s=0 (Unit), m=0 (multiply).  Note that the block size is (n+1)*1, so n is one less than the desired size.  There is no reason to multiply by zero, so the value is biased by one.
 
-This does not fit in one byte: 
+This does not fit in one byte.  0x9130 requires three bytes to encode as uintV.
+
+
 
 
 

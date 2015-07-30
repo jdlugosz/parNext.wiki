@@ -1,5 +1,5 @@
 
-The first thing in a block describes the block.  It indicates the size, and notes that this is the correct description to use when reading the rest of it.
+[[The first thing in a block|metadata block description]] describes the block.  It indicates the size, and notes that this is the correct description to use when reading the rest of it.
 
 The block descriptor is made up of three fields packed into a single integer.  Normal block descriptors will encode as one byte, but this is not a limitation and the scheme is extensible.
 

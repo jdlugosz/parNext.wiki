@@ -49,3 +49,6 @@ The computed has is truncated to a specified length based on the value of `p`:
 - 14 ⇒ 30
 - 15 ⇒ 32 bytes (no truncation of the SHA-256)
 
+# general notes
+
+The hash algorithm is fed a stream of contiguous bytes as specified by its use case.  There is no additional specification such as including salting or the length itself, specified here.  The individual hash algorithm will have its own specific rules, e.g. how to pad the final data block.

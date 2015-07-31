@@ -2,7 +2,7 @@ All metadata and information other than the original source files and generated 
 
 Each record begins with a field that includes its type, which then allows for continued parsing of the record.
 
-Every record has a unique identity.  The values for type/generation, subtype, instance, and partnumber, taken together, is the record's identity (it is the purpose of the instance field to number different otherwise-identical records).  Any duplication of a record is taken to be simply a redundant copy, which is one way to tolerate losses of blocks.
+Every record (except for Zed padding records) has a unique identity.  The values for type/generation, subtype, instance, and partnumber, taken together, is the record's identity (it is the purpose of the instance field to number different otherwise-identical records).  Any duplication of a record is taken to be simply a redundant copy, which is one way to tolerate losses of blocks.
 
 The `generation` is used for nested application of parN on its own records.  This structured information must itself tolerate losses to the same extent as the set of Source+Parity blocks, so the records may be used as source blocks for a nested application of this entire process.
 
@@ -23,19 +23,19 @@ To form the complete field value, compute `generation*16+type`.  This is then st
 
 The field types are assigned the following values:
 
-- 0 ⇒ 
-- 1 ⇒ 
-- 2 ⇒ 
-- 3 ⇒ 
-- 4 ⇒ 
-- 5 ⇒ 
-- 6 ⇒ 
-- 7 ⇒ 
-- 8 ⇒ 
-- 9 ⇒ 
-- 10 ⇒ 
-- 11 ⇒ 
-- 12 ⇒ 
-- 13 ⇒ 
-- 14 ⇒ 
+- 0 ⇒ [[Zed]]. Used for padding out the rest of a block.
+- 1 ⇒ [[Alice]].  Identifies Source blocks and gives their hash check codes.
+- 2 ⇒ [[Arnold]].  Identifies Parity blocks and gives their hash check codes.
+- 3 ⇒ [[Betty]].  Maps Source blocks to files.
+- 4 ⇒ [[Billy]].  Maps Parity blocks to files.
+- 5 ⇒ [[Cathy]].  Provides extended information about Source files.
+- 6 ⇒ [[Doc]].  Comments and file-set general information
+- 7 ⇒ reserved
+- 8 ⇒ reserved
+- 9 ⇒ reserved
+- 10 ⇒ reserved
+- 11 ⇒ reserved
+- 12 ⇒ reserved
+- 13 ⇒ reserved
+- 14 ⇒ reserved
 - 15 ⇒ [[private use|private use records]].  This may be used by a specific implementation for its own extensions.  To allow compatibility with other implementations, standard fields should not be present after a private field in the same block.  Assume that a different implementation cannot read the field including determination of its length, so any other records in the block after this cannot be found.

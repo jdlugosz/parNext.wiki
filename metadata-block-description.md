@@ -2,10 +2,14 @@ A metadata block contains the following structure:
 
 - [[block descriptor]] : uintV
 - [[hash check descriptor]] : uintV
-- records — length understood after reading previous two fields.
+- [[records]] — length understood after reading previous two fields.
 - hash — size specified through the hash check descriptor
 
 ## records
+
+The bulk of the block contains records.  The length of this portion is understood as being everything up to the hash field.  The record portion must be filled out completely, ending with the [[Zed]] record to pad out the length, if necessary.
+
+Each record has its own header and an implicit length based on its contents.  Multiple records are concatenated together to fill up this region.
 
 ## hash
 

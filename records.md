@@ -27,7 +27,7 @@ The field types are assigned the following values:
 - 1 ⇒ [[Alice]].  Identifies Source blocks and gives their hash check codes.
 - 2 ⇒ [[Arnold]].  Identifies Parity blocks and gives their hash check codes.
 - 3 ⇒ [[Betty]].  Maps Source blocks to files.
-- 4 ⇒ [[Billy]].  Maps Parity blocks to files.
+- 4 ⇒ reserved
 - 5 ⇒ [[Cathy]].  Provides extended information about Source files.
 - 6 ⇒ [[Doc]].  Comments and file-set general information
 - 7 ⇒ reserved

@@ -16,6 +16,8 @@ The values for h are:
 - 2&ndash;6 ⇒ reserved for future use
 - 7&ndash;63 ⇒ implementation-specific extensions
 
+Possible future uses include using a keyed HMAC, and of course newer hash algorithms.  Besides potential security improvements, hash algorithms for non-cryptographic purposes might be introduced for efficient running, making use of SIMD instructions or GPU processing while avoiding things that are problematic in high-speed parallelizable  implementations.
+
 ## light-duty
 
 The values for `p` indicate:
@@ -26,3 +28,24 @@ The values for `p` indicate:
 - 3&ndash;15 ⇒ reserved.
 
 The specific version of [[Murmurhash]] will be documented here, since there have been numerous revisions that are incompatible.
+
+## SHA-256
+
+The computed has is truncated to a specified length based on the value of `p`:
+- 0 ⇒ reserved
+- 1 ⇒ 4
+- 2 ⇒ 6
+- 3 ⇒ 8
+- 4 ⇒ 10
+- 5 ⇒ 12
+- 6 ⇒ 14
+- 7 ⇒ 16
+- 8 ⇒ 18
+- 9 ⇒ 20
+- 10 ⇒ 22
+- 11 ⇒ 24
+- 12 ⇒ 26
+- 13 ⇒ 28
+- 14 ⇒ 30
+- 15 ⇒ 32 bytes (no truncation of the SHA-256)
+

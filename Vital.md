@@ -12,6 +12,8 @@ In order to understand how to process the Source blocks and their relationship t
 - 4 ⇒ Cohort Algorithm.
 - 5 ⇒ Cohort Algorithm parameters (if needed).
 
+Todo: HMAC or whatever [[keyed hash]] details go here.
+
 ### Error Correction Algorithm
 
 This is the main essential parameter that explains how the Parity blocks are created.  Records of this subtype contain another field:

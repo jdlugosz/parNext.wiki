@@ -30,7 +30,7 @@ The field types are assigned the following values:
 - 4 ⇒ reserved
 - 5 ⇒ [[Cathy]].  Provides extended information about Source files.
 - 6 ⇒ [[Doc]].  Comments and file-set general information
-- 7 ⇒ reserved
+- 7 ⇒ [[Vital]].  Primary information needed for the recovery algorithms
 - 8 ⇒ reserved
 - 9 ⇒ reserved
 - 10 ⇒ reserved

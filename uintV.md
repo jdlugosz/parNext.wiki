@@ -16,4 +16,4 @@ A 63-bit value fits in 9 bytes, but if you need a full 64-bit value (the highest
 
 This specification does not use any sintV values.  For completeness, it is briefly defined here.
 
-The sign bit, to be sign extended into the extracted value, is included in the payload bits.  So, in the one-byte case of 7 payload bits, `[0xxxxxxx]` you have the range of values &neg;64 through +63 inclusive.
+The sign bit, to be sign extended into the extracted value, is included in the payload bits.  So, in the one-byte case of 7 payload bits, `[0xxxxxxx]` you have the range of values −64 through +63 inclusive.

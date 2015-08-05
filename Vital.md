@@ -5,14 +5,18 @@ In order to understand how to process the Source blocks and their relationship t
 - (instance : uintV) — present for subtypes having an odd number.  Those with even numbers cannot be repeated so don't need instance numbers.
 
 ## subtype
+- 0 ⇒ ID Code
+- 2 ⇒ Error Correction Algorithm.
+- 3 ⇒ Error Correction Algorithm parameters (if needed).
+- 4 ⇒ Block counts.
+- 5 ⇒ Cohort Algorithm.
+- 6 ⇒ Cohort Algorithm parameters (if needed).
 
-- 0 ⇒ Error Correction Algorithm.
-- 1 ⇒ Error Correction Algorithm parameters (if needed).
-- 2 ⇒ Block counts.
-- 4 ⇒ Cohort Algorithm.
-- 5 ⇒ Cohort Algorithm parameters (if needed).
 
-Todo: HMAC or whatever [[keyed hash]] details go here.
+### ID Code
+
+Todo: see [[keyed hash]]  
+record details here.
 
 ### Error Correction Algorithm
 

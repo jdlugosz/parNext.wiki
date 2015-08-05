@@ -1,0 +1,1 @@
+Note:  "Generation" meant for metadata blocks as source, could be applied to the Parity blocks as well.  Use a bit or odd/even numbers to indicate which.

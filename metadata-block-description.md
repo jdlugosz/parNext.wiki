@@ -15,4 +15,4 @@ Each record has its own header and an implicit length based on its contents.  Mu
 
 The hash, as specified by the hash check descriptor, is computed on the block's contents starting from the first byte (the block descriptor) up to the place where the hash would go.  That is, if the hash size is `hash_size`, the hash is fed a sequence of `block_size - hash_size`.
 
-The hash is XOR-ed with the id-code for this data set.  See [[keyed hash]] for an explanation of the need for this id code.  Note that the id-code is itself stored in a [[Vital|Vital#id-code]] record.
+The hash is XOR-ed with the id-code for this data set.  See [[keyed hash]] for an explanation of the need for this id code.  Note that the id-code is itself stored in a [[Vital|Vital#id-code]] record.  The first `hash_size` bytes are taken from the id-code, to match the size of the hash.

@@ -10,7 +10,7 @@ To identify these cases and at the very least keep the blocks from the right fil
 ***
 Include a random key in the Vital records.
 
-The hash checks for metadata blocks should specify that this key be used.  E.g. as an initialization vector.
+The hash checks for metadata blocks should specify that this key be used.  Don't use as an initialization vector; use a simple XOR after the hash, so it *can* be recovered empirically.  Mandate in metadata block checks, separate from hash definition.
 
 Note that it is not needed for the hash codes computed for Source and Parity blocks (and noted in Alice and Arnold records).
 

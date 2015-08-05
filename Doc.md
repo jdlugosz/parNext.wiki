@@ -1,3 +1,8 @@
+To edit in:  Source locations, sub-set/master-set information (does that go here? AFTER fleshing out the feature itself).
+
+***
+
+
 This contains non-critical information that can be useful for media recovery, documents the tools and parameters used to create the data set, and declares extensions used.
 
 - Type/Generation : uintV — type "Doc" is 6, generation is 0.  It does not seem useful to have different generations of records for this type.

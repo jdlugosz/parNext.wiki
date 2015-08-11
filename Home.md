@@ -9,3 +9,5 @@ The [[purpose]] of this project is to provide a well-engineered specification an
 The first thing to understand is exactly what problem is being solved.  Not program features necessarily, but what can it be used for?  This is why Par2 runs into problems with scalability and ease of use with things it ought to be able to do but wasn't considered at the time it was built.  See [[Goals]] for full detail and discussion.
 
 See [[Overall File Format]] for a top-down view of the data structures.
+
+See [[Block Nomenclature]] for terminology and discussion concerning blocks.

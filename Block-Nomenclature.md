@@ -14,6 +14,12 @@ There may be many more blocks than the ECC algorithm can handle at once.  So, th
 
 Dividing the blocks into different batches is done with `stripes`, so a cohort takes one block from each stripe.
 
-The numbering and arrangement of the source blocks (green) is still under design.  It doesn't really matter how they are numbered, at this stage.
+The [[numbering and arrangement of the source blocks]] (green) is still under design.  It doesn't really matter how they are numbered, at this stage.
 
-The parity blocks (orange) are numbered vertically, as illustrated.  It is possible to add more parity stripes with another run of the program, so the diagram needs to be able to grow to the right.  We do however know the number of source blocks in advance and the arrangement of source blocks into the cohorts will not change by adding more parity information.  So, the parity blocks can be numbered with a single value given its intrinsic cohort number and stripe number, by multiplying (
+The parity blocks (orange) are numbered vertically, as illustrated.  It is possible to add more parity stripes with another run of the program, so the diagram needs to be able to grow to the right.  We do however know the number of source blocks in advance and the arrangement of source blocks into the cohorts will not change by adding more parity information.  So, the parity blocks can be numbered with a single value given its intrinsic cohort number and stripe number, by multiplying `(stripeID*cohort_count + cohortID)` will give a linear number.
+
+The high level ECC functions are called with information concerning a cohort consisting of blocks.  However, it really operates on single `words`, not entire blocks at once.
+
+** illustration 2 goes here **
+
+The actual application of the mathematical ECC algorithm is divided into separate `rows`.  A cohort is simply a bunch of rows.  Given a word size of 16 bits, one block contains 2048 words and a cohort contains 2048 rows.

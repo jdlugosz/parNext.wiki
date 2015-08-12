@@ -31,7 +31,11 @@ composed of two fields
 
 with the encoded value computed as `ecc*16+p`.
 
-The only defined value is ecc=0 with p=0, indicating Reed-Solomon error correction with a 32-bit finite field [[as described elsewhere|Reed-Solomon ECC]].  It does not use a separate Algorithm parameters record.
+The only defined value is ecc=0 indicating [[Reed-Solomon|Reed-Solomon ECC]] error correction over a finite field.  It does not use a separate Algorithm parameters record.
+The value of p is then
+
+- 0 ⇒ 16 bits.  This is the same algorithm as used with Par2, so that it can easily share the source code with a Par2 implementation.
+- 1 ⇒ 32 bits.  Details to be described.
 
 ### Block counts
 

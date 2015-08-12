@@ -33,7 +33,7 @@ with the encoded value computed as `ecc*16+p`.
 
 Values for ecc:
 
-- 0 ⇒ dummy/trivial.
+- 0 ⇒ [[dummy/trivial|trivial ECC]].
 - 1 ⇒ [[Reed-Solomon|Reed-Solomon ECC]] error correcting over a finite field.
 - 2 ⇒ planning ahead for Tornado Codes.
 - 7 through 15 ⇒ Private Use by implementations.  (Note that ecc=7 will allow ECC-Algorithm to encode as one byte.)

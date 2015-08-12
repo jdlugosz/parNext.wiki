@@ -31,11 +31,13 @@ composed of two fields
 
 with the encoded value computed as `ecc*16+p`.
 
-The only defined value is ecc=0 indicating [[Reed-Solomon|Reed-Solomon ECC]] error correction over a finite field.  It does not use a separate Algorithm parameters record.
-The value of p is then
+Values for ecc:
 
-- 0 ⇒ 16 bits.  This is the same algorithm as used with Par2, so that it can easily share the source code with a Par2 implementation.
-- 1 ⇒ 32 bits.  Details to be described.
+- 0 ⇒ dummy/trivial.
+- 1 ⇒ [[Reed-Solomon|Reed-Solomon ECC]] error correcting over a finite field.
+- 2 ⇒ planning ahead for Tornado Codes.
+- 7 through 15 ⇒ Private Use by implementations.  (Note that ecc=7 will allow ECC-Algorithm to encode as one byte.)
+
 
 ### Block counts
 

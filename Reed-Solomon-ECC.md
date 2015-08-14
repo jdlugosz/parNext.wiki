@@ -29,8 +29,8 @@ The `G(logbase)` constructor simply takes the internal value as-is from the inte
 ### To explain in detail
 
 A field element is a representation of a polynomial with coefficients that are modulo base 2. That is, take the normal meaning of *binary* and change the 2 to an x: The bits are  
-⋯ x<sup>3</sup> x<sup>2</sup> x<sup>1</sup> x<sup>0</sup>
-Field elements, to distinguish them from integers, are written in braces: {
+⋯ x<sup>3</sup> x<sup>2</sup> x<sup>1</sup> x<sup>0</sup>  
+Field elements, to distinguish them from integers, are written in braces: {x<sup>3</sup> + x<sup>0</sup>} is {101<sub>2</sub>} or {5}.
 
 
 

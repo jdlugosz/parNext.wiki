@@ -15,9 +15,9 @@ CS-03-504 explains how to make the matrix that holds the parameters for the ECC 
 
 The source code (galois.h) in par2cmdline states that the GF(2<sup>16</sup>) uses the generator 0x1100B.
 
-Par2, in contrast, the recovery rows are generated as with a m×n Vandermonde matrix, but rather than using generators 1,2,3, etc. it chooses generators that are powers of two, skipping those that have an order not equal to 65535.  There are 32768 valid generators, and it notes that they begin { 2, 4, 16, 128, 256, 2048, 8192, 16384, 4107, 32856, 17132, ...}.  
+Par2, in contrast, the recovery rows are generated as with a m×n Vandermonde matrix, but rather than using α = 1,2,3, etc. it chooses α’s that are powers of two, skipping those that have an order not equal to 65535.  There are 32768 valid α’s, and it notes that they begin { 2, 4, 16, 128, 256, 2048, 8192, 16384, 4107, 32856, 17132, ...}.  
 
-The meaning of that, explained in the Par2 Spec, is not completely clear.  In my paraphrase I used "generators" not "constants" since there are numbers going horizontally and numbers going vertically and "constant" is non-specific.  From the concept involved, we want to choose a base value α so that α<sup>n</sup> is distinct for all possible n.  That is, the α<sub>i</sub> base values illustrated on this [Wikipedia page](https://en.wikipedia.org/wiki/Vandermonde_matrix) for Vandermonde matrix.  The source (reedsolomon.h) in par2cmdline stores these in `ReedSolomon::database`, and and clarifies "When the matrices are initialised: values of the form base ^ exponent are stored (where the base values are obtained from database[] and the exponent values are obtained from outputrows[]"
+The meaning of that, explained in the Par2 Spec, is not completely clear.  In my paraphrase I used "α’s" not "constants" since there are numbers going horizontally and numbers going vertically and "constant" is non-specific.  From the concept involved, we want to choose a base value α so that α<sup>n</sup> is distinct for all possible n.  That is, the α<sub>i</sub> base values illustrated on this [Wikipedia page](https://en.wikipedia.org/wiki/Vandermonde_matrix) for Vandermonde matrix.  The source (reedsolomon.h) in par2cmdline stores these in `ReedSolomon::database`, and and clarifies "When the matrices are initialised: values of the form base ^ exponent are stored (where the base values are obtained from database[] and the exponent values are obtained from outputrows[]"
 
 In ReedSolomon<Galois16>::SetInput, these are calculated as
 
@@ -25,6 +25,14 @@ In ReedSolomon<Galois16>::SetInput, these are calculated as
     base= G(logbase).ALog();
 
 The `G(logbase)` constructor simply takes the internal value as-is from the integer parameter, and ALog is the inverse Log-base-2, in the field.  It's confusing since logbase is taken as a scalar integer, not a field element: how many times the field value is multiplied again by {x}.  The *characteristic* x is 2, which is why the description refers to powers of 2.
+
+### To explain in detail
+
+A field element is a representation of a polynomial with coefficients that are modulo base 2. That is, take the normal meaning of *binary* and change the 2 to an x: The bits are  
+⋯ x<sup>3</sup> x<sup>2</sup> x<sup>1</sup> x<sup>0</sup>
+Field elements, to distinguish them from integers, are written in braces: {
+
+
 
 
 

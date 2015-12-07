@@ -34,11 +34,11 @@ The characteristic field is 000&thinsp;010&thinsp;0, or 0x04 or **4**.  This enc
 
 The multiplier is (0+1), so the block size is 4096.  This is the sector size in newer hard drives, or at least the common cluster size in older drives.
 
-Example 3:  If you want a block size of 64Ki, use a base of 4Ki with a multiplier of 16.  This can be encoded either as m=0, n=15; or as m=1, n=2.  The former will not encode as a single byte since n needs more than three bits, so the latter is preferred:  010&thinsp;010&thinsp;1 or 0x45 or 69.  You could also represent it using smaller base values, but that would cause the encoding of the field to be larger since n would be higher.  The canonical encoding is that which has the smallest value for n.
+Example 3:  If you want a block size of 64Ki, use a base of 4Ki with a multiplier of 16.  This can be encoded either as m=0, n=15; or as m=1, n=2.  The former will not encode as a single byte since n needs more than three bits, so the latter is preferred:  010&thinsp;010&thinsp;1 or 0x45 or **69**.  You could also represent it using smaller base values, but that would cause the encoding of the field to be larger since n would be higher.  The canonical encoding is that which has the smallest value for n.
 
-Example 4:  If you want a block size of 512, that's 16*32, and since 32 is a power of two, 16*2↑5, so s=1, m=1, n=4.
+Example 4:  If you want a block size of 512, that's 16×32, and since 32 is a power of two, 16×2↑5, so s=1, m=1, n=4.
 
-Example 5:  If you want a block size of 2324, which is used in CD-ROMs, that *can* be represented in a straightforward way: n=2323, s=0 (Unit), m=0 (multiply).  Note that the block size is (n+1)*1, so n is one less than the desired size.  There is no reason to multiply by zero, so the value is biased by one.
+Example 5:  If you want a block size of 2324, which is used in CD-ROMs, that *can* be represented in a straightforward way: n=2323, s=0 (Unit), m=0 (multiply).  Note that the block size is (n+1)×1, so n is one less than the desired size.  There is no reason to multiply by zero, so the value is biased by one.
 
 This does not fit in one byte.  0x9130 requires three bytes to encode as [[uintV]].
 

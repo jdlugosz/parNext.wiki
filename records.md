@@ -19,9 +19,9 @@ The first field in a record identifies the record type.  It also packs the gener
 
 To form the complete field value, compute `generation*16+type`.  This is then stored as a uintV.
 
-## field types
+## record types
 
-The field types are assigned the following values:
+The record types are assigned the following values:
 
 - 0 ⇒ [[Zed]]. Used for padding out the rest of a block.
 - 1 ⇒ [[Alice]].  Identifies Source blocks and gives their hash check codes.
@@ -38,4 +38,4 @@ The field types are assigned the following values:
 - 12 ⇒ reserved
 - 13 ⇒ reserved
 - 14 ⇒ reserved
-- 15 ⇒ [[private use|private use records]].  This may be used by a specific implementation for its own extensions.  To allow compatibility with other implementations, standard fields should not be present after a private field in the same block.  Assume that a different implementation cannot read the field including determination of its length, so any other records in the block after this cannot be found.
+- 15 ⇒ [[private use|private use records]].  This may be used by a specific implementation for its own extensions.  To allow compatibility with other implementations, standard records (other than the final Zed) should not be present after a private record in the same block.  Assume that a different implementation cannot read the record and cannot determine its length, so any other records in the block after this cannot be found.

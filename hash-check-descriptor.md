@@ -16,7 +16,7 @@ The values for h are:
 - 2&ndash;6 ⇒ reserved for future use
 - 7&ndash;63 ⇒ implementation-specific extensions
 
-Possible future uses include using a keyed HMAC (Needed: see [[keyed hash]], and of course newer hash algorithms.  Besides potential security improvements, hash algorithms for non-cryptographic purposes might be introduced for efficient running, making use of SIMD instructions or GPU processing while avoiding things that are problematic in high-speed parallelizable  implementations.
+Possible future uses include using a secure HMAC, “rolling” hashes good for finding block boundaries, and of course newer hash algorithms.  Besides potential security improvements, hash algorithms for non-cryptographic purposes might be introduced for efficient running, making use of SIMD instructions or GPU processing while avoiding things that are problematic in high-speed parallelizable implementations.
 
 ## light-duty
 

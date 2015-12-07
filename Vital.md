@@ -14,9 +14,10 @@ In order to understand how to process the Source blocks and their relationship t
 
 
 ### ID Code
+ 
+- id-code : 32 bytes — Random numbers that uniquely identifies this ParN data set.
 
-Todo: see [[keyed hash]]  
-record details here.
+See [[keyed hash]].
 
 ### Error Correction Algorithm
 

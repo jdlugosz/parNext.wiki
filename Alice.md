@@ -1,6 +1,6 @@
-The Alice records provide the hash check codes for Source blocks, and also assign numbers to the source blocks.  It also indicates when a source block is shorter than the full block size, as can happen with the last block in a source file.
+The Alice records provide the hash check codes for Source blocks, and also describes which source blocks, in order, make up one source file.  The record also indicates when a source block is shorter than the full block size, as can happen with the last block in a source file.
 
-Generally, an Alice record lists a bunch of hash codes.  The assigned source numbers can be given in a compact manner, since you generally list all the hash codes for a source file in order.
+Generally, an Alice record lists a bunch of hash codes.
 
 - Type/Generation : uintV — type "Alice" is 1, generation is 0 for actual source files.
 - instance : uintV — each Alice record is numbered.
@@ -34,3 +34,15 @@ Even if the files are not normally guaranteed by the operating system that wrote
 ## blocks
 
 The Alice records give the hash codes for the blocks in the source files, including shorted blocks at the ends of files, without worrying about how the files may be packed into blocks for the Parity algorithms.  That is, the source file blocks here are *not* the ASN blocks.
+
+## multiple hash codes
+
+You may have multiple Alice records for the same blocks in the same source files, which allows you to give different hashes.  For example, you can have one use a hash descriptor code h=1,p=3 (SHA-256, 8 bytes) and a second Alice record that uses an implementation-specific extension or a code defined in a future version and not known to older implementations.  The program can use the first if it doesn't understand the second, presuming the second is given because it's better for some reason.
+
+An additional hash might use a key to prevent deliberate tampering, provide a “rolling hash” for recovering block boundaries from a transmission stream as opposed to block-formatted media.  These future-defined features will want the other hash codes, and different kinds of recovery or validity checking may use different records.
+
+Every Alice record in a generation must have a unique identification number.  However, multiple distinct records can specify the same Source file number (and cover all the blocks in the file) but use different hash check descriptors.
+
+Note though that you shouldn't switch hash check descriptors in the middle of one covering.  You must cover the entire source file with a consistent range of records.  All Alice records (in the same generation) referring to the same Source file number and hash check descriptor must form a coherent set that exactly cover that source file.  For example, if one Alice record had source file number 0 and described blocks 0 through 250 inclusive, the implementation would expect to find another record for file number 0 that began with block 251.
+
+It's legal for different Alice record sets for different hash check descriptors to use different source block descriptors: this may be *why* there are multiple sets.  The restriction on all Source and Parity blocks being the same size refers to those records actually used in an operation.  An additional set of Alice records used only to find boundaries for desyncronized streams, for example, will not affect the operation that recovers Source blocks from Parity Blocks.

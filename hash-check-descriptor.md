@@ -31,7 +31,7 @@ The specific version of [[Murmurhash]] will be documented here, since there have
 
 ## SHA-256
 
-The computed has is truncated to a specified length based on the value of `p`:
+The computed hash is truncated to a specified length based on the value of `p`:
 - 0 ⇒ reserved
 - 1 ⇒ 4
 - 2 ⇒ 6
